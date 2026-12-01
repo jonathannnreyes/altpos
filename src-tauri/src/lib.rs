@@ -25,6 +25,7 @@ pub mod sales;
 pub mod settings;
 pub mod shifts;
 pub mod state;
+pub mod terminals;
 pub mod users;
 
 use tauri::Manager;

@@ -459,17 +459,19 @@ pub struct PostedSale {
 /// Next number in a series. Must run inside the caller's transaction; the
 /// trigger on `receipt_counters` guarantees a +1 step and the trigger on
 /// `sales` ties the sale to this exact number, so numbers are gap-free.
-fn next_doc_no(conn: &Connection, series: &str) -> AppResult<(i64, String)> {
+fn next_doc_no(conn: &Connection, base: &str) -> AppResult<(String, i64, String)> {
+    let series = crate::terminals::series_key(base);
     conn.execute(
         "UPDATE receipt_counters SET last_seq = last_seq + 1 WHERE series = ?1",
-        [series],
+        [&series],
     )?;
     let (prefix, seq): (String, i64) = conn.query_row(
         "SELECT prefix, last_seq FROM receipt_counters WHERE series = ?1",
-        [series],
+        [&series],
         |r| Ok((r.get(0)?, r.get(1)?)),
     )?;
-    Ok((seq, format!("{prefix}-{seq:08}")))
+    let doc_no = format!("{prefix}-{seq:08}");
+    Ok((series, seq, doc_no))
 }
 
 /// Post a sale. `discount_approval` is the server-held approval (if any).
@@ -512,7 +514,7 @@ pub fn post_sale(
     let ts = to_iso(now);
 
     let tx = conn.transaction()?;
-    let (seq, doc_no) = next_doc_no(&tx, "SALE")?;
+    let (series, seq, doc_no) = next_doc_no(&tx, "SALE")?;
     let customer = input.discount.as_ref().and_then(DiscountInput::customer);
     tx.execute(
         "INSERT INTO sales (kind, series, seq, doc_no, shift_id, user_id, approved_by, posted_at,
@@ -520,7 +522,7 @@ pub fn post_sale(
             vatable_sales_centavos, vat_centavos, vat_exempt_sales_centavos,
             zero_rated_sales_centavos, total_centavos, customer_name, customer_tin,
             invoice_profile_json)
-         VALUES ('SALE', 'SALE', ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18)",
+         VALUES ('SALE', ?19, ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18)",
         params![
             seq,
             doc_no,
@@ -540,6 +542,7 @@ pub fn post_sale(
             customer.map(|c| c.customer_name.trim().to_owned()),
             customer.and_then(|c| c.tin.as_deref().map(str::trim).map(str::to_owned)),
             invoice_profile_json,
+            series,
         ],
     )?;
     let sale_id = tx.last_insert_rowid();
@@ -649,8 +652,8 @@ pub fn post_sale(
     tx.execute(
         "UPDATE accumulators SET grand_total_centavos = grand_total_centavos + ?1,
             accumulated_gross_centavos = accumulated_gross_centavos + ?2, updated_at = ?3
-         WHERE id = 1",
-        params![t.total, t.gross, ts],
+         WHERE id = ?4",
+        params![t.total, t.gross, ts, crate::terminals::current()],
     )?;
     audit::write(
         &tx,
@@ -745,14 +748,14 @@ pub fn refund_sale(
         )));
     }
 
-    let (seq, refund_doc) = next_doc_no(&tx, "REFUND")?;
+    let (series, seq, refund_doc) = next_doc_no(&tx, "REFUND")?;
     tx.execute(
         "INSERT INTO sales (kind, series, seq, doc_no, ref_sale_id, shift_id, user_id, approved_by,
             posted_at, business_date, gross_centavos, discount_centavos, vat_exemption_centavos,
             vatable_sales_centavos, vat_centavos, vat_exempt_sales_centavos,
             zero_rated_sales_centavos, total_centavos, customer_name, customer_tin, reason,
             invoice_profile_json)
-         SELECT 'REFUND', 'REFUND', ?1, ?2, id, ?3, ?4, ?5, ?6, ?7, -gross_centavos,
+         SELECT 'REFUND', ?10, ?1, ?2, id, ?3, ?4, ?5, ?6, ?7, -gross_centavos,
             -discount_centavos, -vat_exemption_centavos, -vatable_sales_centavos, -vat_centavos,
             -vat_exempt_sales_centavos, -zero_rated_sales_centavos, -total_centavos,
             customer_name, customer_tin, ?8, invoice_profile_json
@@ -766,7 +769,8 @@ pub fn refund_sale(
             ts,
             manila_date(now),
             reason,
-            sale_id
+            sale_id,
+            series
         ],
     )?;
     let refund_id = tx.last_insert_rowid();
@@ -794,8 +798,8 @@ pub fn refund_sale(
     )?;
     tx.execute(
         "UPDATE accumulators SET accumulated_refund_centavos = accumulated_refund_centavos + ?1,
-            updated_at = ?2 WHERE id = 1",
-        params![total, ts],
+            updated_at = ?2 WHERE id = ?3",
+        params![total, ts, crate::terminals::current()],
     )?;
     audit::write(
         &tx,
@@ -866,14 +870,14 @@ pub fn void_sale(
     let ts = to_iso(now);
 
     let tx = conn.transaction()?;
-    let (seq, void_doc) = next_doc_no(&tx, "VOID")?;
+    let (series, seq, void_doc) = next_doc_no(&tx, "VOID")?;
     tx.execute(
         "INSERT INTO sales (kind, series, seq, doc_no, ref_sale_id, shift_id, user_id, approved_by,
             posted_at, business_date, gross_centavos, discount_centavos, vat_exemption_centavos,
             vatable_sales_centavos, vat_centavos, vat_exempt_sales_centavos,
             zero_rated_sales_centavos, total_centavos, customer_name, customer_tin, reason,
             invoice_profile_json)
-         SELECT 'VOID', 'VOID', ?1, ?2, id, ?3, ?4, ?5, ?6, ?7, -gross_centavos,
+         SELECT 'VOID', ?10, ?1, ?2, id, ?3, ?4, ?5, ?6, ?7, -gross_centavos,
             -discount_centavos, -vat_exemption_centavos, -vatable_sales_centavos, -vat_centavos,
             -vat_exempt_sales_centavos, -zero_rated_sales_centavos, -total_centavos,
             customer_name, customer_tin, ?8, invoice_profile_json
@@ -887,7 +891,8 @@ pub fn void_sale(
             ts,
             manila_date(now),
             reason,
-            sale_id
+            sale_id,
+            series
         ],
     )?;
     let void_id = tx.last_insert_rowid();
@@ -915,8 +920,8 @@ pub fn void_sale(
     )?;
     tx.execute(
         "UPDATE accumulators SET accumulated_void_centavos = accumulated_void_centavos + ?1,
-            updated_at = ?2 WHERE id = 1",
-        params![total, ts],
+            updated_at = ?2 WHERE id = ?3",
+        params![total, ts, crate::terminals::current()],
     )?;
     audit::write(
         &tx,
@@ -1382,8 +1387,15 @@ pub fn hold(
     let payload = serde_json::to_string(lines)
         .map_err(|e| AppError::Internal(format!("hold payload: {e}")))?;
     conn.execute(
-        "INSERT INTO held_carts (label, user_id, payload_json, created_at) VALUES (?1, ?2, ?3, ?4)",
-        params![label, actor.id, payload, to_iso(now)],
+        "INSERT INTO held_carts (label, user_id, payload_json, created_at, terminal_id)
+         VALUES (?1, ?2, ?3, ?4, ?5)",
+        params![
+            label,
+            actor.id,
+            payload,
+            to_iso(now),
+            crate::terminals::current()
+        ],
     )?;
     Ok(conn.last_insert_rowid())
 }
@@ -1391,10 +1403,11 @@ pub fn hold(
 pub fn list_held(conn: &Connection) -> AppResult<Vec<HeldCart>> {
     let mut stmt = conn.prepare(
         "SELECT h.id, h.label, u.full_name, h.created_at, h.payload_json
-         FROM held_carts h JOIN users u ON u.id = h.user_id ORDER BY h.id",
+         FROM held_carts h JOIN users u ON u.id = h.user_id
+         WHERE h.terminal_id = ?1 ORDER BY h.id",
     )?;
     let raw = stmt
-        .query_map([], |r| {
+        .query_map([crate::terminals::current()], |r| {
             Ok((
                 r.get::<_, i64>(0)?,
                 r.get::<_, String>(1)?,
@@ -1418,17 +1431,17 @@ pub fn list_held(conn: &Connection) -> AppResult<Vec<HeldCart>> {
         .collect()
 }
 
-/// Remove a held cart and return its lines (to load into the register).
+/// Remove a held cart of this terminal and return its lines (to load into the register).
+/// One statement, so two counters can never take the same cart.
 pub fn take_held(conn: &Connection, id: i64) -> AppResult<Vec<CartLineInput>> {
     let payload: String = conn
         .query_row(
-            "SELECT payload_json FROM held_carts WHERE id = ?1",
-            [id],
+            "DELETE FROM held_carts WHERE id = ?1 AND terminal_id = ?2 RETURNING payload_json",
+            params![id, crate::terminals::current()],
             |r| r.get(0),
         )
         .optional()?
         .ok_or_else(|| AppError::NotFound(format!("held cart {id}")))?;
-    conn.execute("DELETE FROM held_carts WHERE id = ?1", [id])?;
     serde_json::from_str(&payload).map_err(|e| AppError::Internal(format!("held cart {id}: {e}")))
 }
 
@@ -1497,6 +1510,70 @@ mod tests {
                 })
             })
             .collect()
+    }
+
+    #[test]
+    fn counters_sell_at_once_with_their_own_series_and_totals() -> AppResult<()> {
+        use crate::terminals::with;
+        let mut f = fx()?;
+        crate::terminals::create(&mut f.conn, "Counter 2", t0())?;
+        // Counter 2 opens its own shift while counter 1's is open, but only one.
+        with(2, || shifts::open(&mut f.conn, &f.owner, "500", t0()))?;
+        assert!(with(2, || shifts::open(&mut f.conn, &f.owner, "0", t0())).is_err());
+
+        let input = CheckoutInput {
+            lines: cart(&f.conn, &[("BEV-001", 1_000)])?,
+            discount: None,
+            payments: cash("100"),
+        };
+        let a = post_sale(&mut f.conn, &f.cashier, &input, None, t0())?;
+        let b = with(2, || post_sale(&mut f.conn, &f.cashier, &input, None, t0()))?;
+        let c = with(2, || post_sale(&mut f.conn, &f.cashier, &input, None, t0()))?;
+        assert_eq!(
+            [a.doc_no.as_str(), b.doc_no.as_str(), c.doc_no.as_str()],
+            ["SI-00000001", "SI-02-00000001", "SI-02-00000002"]
+        );
+        let gt = |conn: &Connection, id: i64| -> AppResult<i64> {
+            Ok(conn.query_row(
+                "SELECT grand_total_centavos FROM accumulators WHERE id = ?1",
+                [id],
+                |r| r.get(0),
+            )?)
+        };
+        assert_eq!(gt(&f.conn, 2)?, 2 * gt(&f.conn, 1)?);
+
+        // Counter 1 can't void counter 2's sale: it isn't in counter 1's shift.
+        assert!(
+            void_sale(
+                &mut f.conn,
+                &f.owner,
+                f.owner.id,
+                b.sale_id,
+                "wrong counter",
+                t0()
+            )
+            .is_err()
+        );
+        let v = with(2, || {
+            void_sale(&mut f.conn, &f.owner, f.owner.id, b.sale_id, "test", t0())
+        })?;
+        assert_eq!(v.void_doc_no, "VD-02-00000001");
+        Ok(())
+    }
+
+    #[test]
+    fn held_carts_belong_to_their_counter() -> AppResult<()> {
+        use crate::terminals::with;
+        let mut f = fx()?;
+        crate::terminals::create(&mut f.conn, "Counter 2", t0())?;
+        let lines = cart(&f.conn, &[("BEV-001", 1_000)])?;
+        let id = with(2, || hold(&f.conn, &f.cashier, "C2", &lines, t0()))?;
+        assert!(list_held(&f.conn)?.is_empty());
+        assert!(take_held(&f.conn, id).is_err());
+        assert_eq!(with(2, || list_held(&f.conn))?.len(), 1);
+        assert_eq!(with(2, || take_held(&f.conn, id))?.len(), 1);
+        assert!(with(2, || list_held(&f.conn))?.is_empty());
+        Ok(())
     }
 
     #[test]

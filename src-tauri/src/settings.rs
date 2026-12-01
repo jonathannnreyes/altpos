@@ -96,6 +96,29 @@ const SCHEMA: &[(&str, Kind, Role)] = &[
     ("app.locale", Kind::OneOf(&["en", "tl"]), Manager),
 ];
 
+/// Settings that belong to one PC, not the store: its printer and its BIR
+/// machine registration. For terminal N they are stored as `terminal.N.<key>`;
+/// terminal 1 (the main PC) keeps the plain keys, so single-counter data is unchanged.
+const PER_TERMINAL: [&str; 7] = [
+    "printer.name",
+    "printer.kick_drawer",
+    "receipt.paper_width_mm",
+    "bir.min",
+    "bir.serial_no",
+    "bir.ptu_no",
+    "bir.ptu_date_issued",
+];
+
+/// Where `key` is stored for the current terminal.
+fn stored_key(key: &str) -> String {
+    match crate::terminals::current() {
+        t if t != crate::terminals::MAIN && PER_TERMINAL.contains(&key) => {
+            format!("terminal.{t}.{key}")
+        }
+        _ => key.to_owned(),
+    }
+}
+
 fn validate(key: &str, value: &str, actor: &SessionUser) -> AppResult<()> {
     let (kind, min_role) = SCHEMA
         .iter()
@@ -127,17 +150,34 @@ fn validate(key: &str, value: &str, actor: &SessionUser) -> AppResult<()> {
     }
 }
 
+/// Every setting as the current terminal sees it: its own per-PC values in
+/// place of the main PC's (never the main PC's MIN on another counter's receipt).
 pub fn get_all(conn: &Connection) -> AppResult<BTreeMap<String, String>> {
     let mut stmt = conn.prepare("SELECT key, value FROM settings ORDER BY key")?;
     let rows = stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
-    Ok(rows.collect::<Result<_, _>>()?)
+    let all: BTreeMap<String, String> = rows.collect::<Result<_, _>>()?;
+    let t = crate::terminals::current();
+    let own = format!("terminal.{t}.");
+    let mut out = BTreeMap::new();
+    for (key, value) in all {
+        if let Some(base) = key.strip_prefix(&own) {
+            out.insert(base.to_owned(), value);
+        } else if !key.starts_with("terminal.")
+            && (t == crate::terminals::MAIN || !PER_TERMINAL.contains(&key.as_str()))
+        {
+            out.entry(key).or_insert(value);
+        }
+    }
+    Ok(out)
 }
 
 pub fn get(conn: &Connection, key: &str) -> AppResult<Option<String>> {
     Ok(conn
-        .query_row("SELECT value FROM settings WHERE key = ?1", [key], |r| {
-            r.get(0)
-        })
+        .query_row(
+            "SELECT value FROM settings WHERE key = ?1",
+            [stored_key(key)],
+            |r| r.get(0),
+        )
         .optional()?)
 }
 
@@ -150,6 +190,8 @@ pub fn set(conn: &mut Connection, actor: &SessionUser, key: &str, value: &str) -
     if before.as_deref() == Some(value) {
         return Ok(()); // no-op, nothing to audit
     }
+    let key = stored_key(key);
+    let key = key.as_str();
     tx.execute(
         "INSERT INTO settings (key, value, updated_at) VALUES (?1, ?2, ?3)
          ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",

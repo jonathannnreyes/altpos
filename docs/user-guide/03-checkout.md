@@ -48,7 +48,7 @@ with promos.
 | **Senior**  | Customer's full name, OSCA ID no., TIN (optional), "Purchase booklet checked" if needed | Applies only to eligible products. "20% + VAT-exempt" items: VAT is removed, then 20% off. "Basic necessity" items: the special rate, up to the cap per sale. |
 | **PWD**     | Customer's full name, PWD ID no., TIN (optional)                                        | Same rules as Senior                                                                                                                                          |
 | **Percent** | e.g. `10` or `12.5`                                                                     | Takes that percentage off every line                                                                                                                          |
-| **Amount**  | e.g. `50`                                                                               | Takes that amount off, spread across the lines by price. It can't be more than the sale.                                                                      |
+| **Amount**  | e.g. `50`                                                                               | Takes that amount off the whole sale. Items keep their prices; the discount shows once in the totals. It can't be more than the sale.                         |
 
 - **Check the ID** before applying a Senior or PWD discount.
 - Which products qualify, and how, is set on each product. See

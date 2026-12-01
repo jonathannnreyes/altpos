@@ -35,6 +35,10 @@ pub const MIGRATIONS: &[(&str, &str)] = &[
         "0008_shop_brand",
         include_str!("../../migrations/0008_shop_brand.sql"),
     ),
+    (
+        "0009_terminals",
+        include_str!("../../migrations/0009_terminals.sql"),
+    ),
 ];
 
 pub fn latest_version() -> i64 {

@@ -302,8 +302,8 @@ pub fn current(conn: &Connection) -> AppResult<Option<Shift>> {
         .query_row(
             "SELECT s.id, s.user_id, u.full_name, s.opened_at, s.opening_cash_centavos
              FROM shifts s JOIN users u ON u.id = s.user_id
-             WHERE s.status = 'OPEN'",
-            [],
+             WHERE s.status = 'OPEN' AND s.terminal_id = ?1",
+            [crate::terminals::current()],
             |r| {
                 Ok(Shift {
                     id: r.get(0)?,
@@ -340,8 +340,9 @@ pub fn open(
         return Err(AppError::Validation("A shift is already open".into()));
     }
     tx.execute(
-        "INSERT INTO shifts (user_id, opened_at, opening_cash_centavos) VALUES (?1, ?2, ?3)",
-        params![actor.id, to_iso(now), cash],
+        "INSERT INTO shifts (user_id, opened_at, opening_cash_centavos, terminal_id)
+         VALUES (?1, ?2, ?3, ?4)",
+        params![actor.id, to_iso(now), cash, crate::terminals::current()],
     )?;
     let id = tx.last_insert_rowid();
     audit::write(

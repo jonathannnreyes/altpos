@@ -182,10 +182,14 @@ export function SaleDetailView({
                   {formatQty(Math.abs(item.qtyMilli))} {item.unit} × {formatPeso(item.unitPrice)}
                   {item.sku && ` · ${item.sku}`}
                   {item.discount !== 0 &&
+                    item.discountKind !== "AMOUNT" &&
                     ` · ${t("saleDetail.lineDiscount", { amount: formatPeso(-item.discount) })}`}
                 </span>
               </span>
-              <span className="font-medium money">{formatPeso(item.net)}</span>
+              {/* An amount discount shows once in the totals, not split per item. */}
+              <span className="font-medium money">
+                {formatPeso(item.discountKind === "AMOUNT" ? item.gross : item.net)}
+              </span>
             </li>
           ))}
         </ul>

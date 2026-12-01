@@ -90,6 +90,49 @@ mod tests {
         Ok(())
     }
 
+    /// 0009 (counters): a single-counter store upgrades with every open shift,
+    /// held cart and grand total on Counter 1, and keeps numbering where it was.
+    #[test]
+    fn terminals_migration_keeps_single_counter_data() -> AppResult<()> {
+        let mut conn = Connection::open_in_memory()?;
+        configure(&conn)?;
+        for (i, (_, sql)) in migrations::MIGRATIONS.iter().take(8).enumerate() {
+            conn.execute_batch(sql)?;
+            conn.pragma_update(None, "user_version", i64::try_from(i + 1).unwrap_or(0))?;
+        }
+        fixture(&conn)?;
+        conn.execute_batch(
+            "UPDATE accumulators SET grand_total_centavos = 100, accumulated_gross_centavos = 100;
+             INSERT INTO held_carts (label, user_id, payload_json, created_at)
+               VALUES ('Parked', 1, '[]', 'now');",
+        )?;
+        migrations::migrate(&mut conn)?;
+
+        assert_eq!(crate::shifts::current(&conn)?.map(|s| s.id), Some(1));
+        let held: i64 = conn.query_row("SELECT terminal_id FROM held_carts", [], |r| r.get(0))?;
+        assert_eq!(held, 1);
+        let gt: i64 = conn.query_row(
+            "SELECT grand_total_centavos FROM accumulators WHERE id = 1",
+            [],
+            |r| r.get(0),
+        )?;
+        assert_eq!(gt, 100);
+        // The rebuilt accumulators keep their guards.
+        assert!(
+            conn.execute("UPDATE accumulators SET grand_total_centavos = 0", [])
+                .is_err()
+        );
+        assert!(conn.execute("DELETE FROM accumulators", []).is_err());
+        // Counter 1 keeps its series: the next number follows SI-00000001.
+        let next: i64 = conn.query_row(
+            "SELECT last_seq FROM receipt_counters WHERE series = 'SALE'",
+            [],
+            |r| r.get(0),
+        )?;
+        assert_eq!(next, 1);
+        Ok(())
+    }
+
     #[test]
     fn migrate_is_idempotent() -> AppResult<()> {
         let mut conn = open_in_memory()?;

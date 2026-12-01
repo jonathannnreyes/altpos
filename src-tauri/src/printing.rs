@@ -198,7 +198,9 @@ fn load_receipt(conn: &Connection, sale_id: i64) -> AppResult<ReceiptData> {
         .ok_or_else(|| AppError::NotFound(format!("sale {sale_id}")))?;
 
     let mut line_stmt = conn.prepare(
-        "SELECT name, sku, unit, qty_milli, unit_price_centavos, net_centavos
+        // An amount discount prints once in the totals, not split per item.
+        "SELECT name, sku, unit, qty_milli, unit_price_centavos,
+                CASE WHEN discount_kind = 'AMOUNT' THEN gross_centavos ELSE net_centavos END
          FROM sale_items WHERE sale_id = ?1 ORDER BY line_no",
     )?;
     let lines = line_stmt
@@ -543,6 +545,95 @@ mod tests {
         };
         let sale = sales::post_sale(&mut conn, &owner, &input, None, t0())?;
         Ok((conn, owner, sale.sale_id))
+    }
+
+    #[test]
+    fn each_counter_prints_its_own_bir_min() -> AppResult<()> {
+        use crate::terminals::with;
+        let (mut conn, owner, main_sale) = posted_sale()?;
+        crate::terminals::create(&mut conn, "Counter 2", t0())?;
+        settings::set(&mut conn, &owner, "bir.min", "MIN-MAIN")?;
+        // Counter 2 has no MIN yet: it must not borrow the main PC's.
+        assert!(!with(2, || settings::get_all(&conn))?.contains_key("bir.min"));
+        with(2, || settings::set(&mut conn, &owner, "bir.min", "MIN-TWO"))?;
+        assert_eq!(
+            settings::get(&conn, "bir.min")?.as_deref(),
+            Some("MIN-MAIN")
+        );
+
+        let product_id: i64 =
+            conn.query_row("SELECT id FROM products LIMIT 1", [], |r| r.get(0))?;
+        let input = CheckoutInput {
+            lines: vec![CartLineInput {
+                product_id,
+                qty_milli: 1_000,
+            }],
+            discount: None,
+            payments: vec![PaymentInput {
+                method: PayMethod::Cash,
+                tendered: Some("5000".into()),
+                amount: None,
+                reference: None,
+            }],
+        };
+        let sale = with(2, || -> AppResult<_> {
+            crate::shifts::open(&mut conn, &owner, "0", t0())?;
+            sales::post_sale(&mut conn, &owner, &input, None, t0())
+        })?;
+        let text = preview_receipt(&conn, sale.sale_id)?.text;
+        assert!(text.contains("SI-02-00000001"));
+        assert!(text.contains("MIN-TWO") && !text.contains("MIN-MAIN"));
+        // The main PC's earlier sale was snapshotted before any MIN was set.
+        assert!(!preview_receipt(&conn, main_sale)?.text.contains("MIN-TWO"));
+        Ok(())
+    }
+
+    #[test]
+    fn amount_discount_prints_once_not_per_item() -> AppResult<()> {
+        let mut conn = open_in_memory()?;
+        let owner = seed_users(&mut conn)?;
+        crate::catalog::seed_demo(&mut conn, &owner, t0())?;
+        crate::shifts::open(&mut conn, &owner, "1000", t0())?;
+        let ids: Vec<i64> = conn
+            .prepare("SELECT id FROM products ORDER BY id LIMIT 2")?
+            .query_map([], |r| r.get(0))?
+            .collect::<Result<_, _>>()?;
+        let input = CheckoutInput {
+            lines: ids
+                .iter()
+                .map(|&product_id| CartLineInput {
+                    product_id,
+                    qty_milli: 1_000,
+                })
+                .collect(),
+            discount: Some(crate::pricing::DiscountInput::Amount { amount: "5".into() }),
+            payments: vec![PaymentInput {
+                method: PayMethod::Cash,
+                tendered: Some("5000".into()),
+                amount: None,
+                reference: None,
+            }],
+        };
+        let sale = sales::post_sale(&mut conn, &owner, &input, None, t0())?;
+        let text = preview_receipt(&conn, sale.sale_id)?.text;
+
+        // Still allocated per item behind the scenes (VAT, returns) ...
+        let items: Vec<(i64, i64)> = conn
+            .prepare("SELECT gross_centavos, net_centavos FROM sale_items WHERE sale_id = ?1")?
+            .query_map([sale.sale_id], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect::<Result<_, _>>()?;
+        assert!(items.iter().all(|&(gross, net)| net < gross));
+        // ... but each item prints at full price, and the discount prints once.
+        for (gross, _) in &items {
+            let price = money_text(*gross);
+            assert!(
+                text.lines()
+                    .any(|l| l.contains(" x ") && l.trim_end().ends_with(&price))
+            );
+        }
+        assert_eq!(text.matches("Discount").count(), 1);
+        assert!(text.contains(&money_text(-500)));
+        Ok(())
     }
 
     #[test]

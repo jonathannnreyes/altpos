@@ -104,13 +104,15 @@ export function CartPanel(p: Props) {
                     {priced ? (
                       <>
                         <span className="text-sm font-semibold money">
-                          {formatPeso(priced.net)}
+                          {/* An amount discount shows once in the totals, not split per item. */}
+                          {formatPeso(priced.discountKind === "AMOUNT" ? priced.gross : priced.net)}
                         </span>
-                        {priced.discount + priced.vatExemption > 0 && (
-                          <span className="text-xs money text-muted-foreground line-through">
-                            {formatPeso(priced.gross)}
-                          </span>
-                        )}
+                        {priced.discountKind !== "AMOUNT" &&
+                          priced.discount + priced.vatExemption > 0 && (
+                            <span className="text-xs money text-muted-foreground line-through">
+                              {formatPeso(priced.gross)}
+                            </span>
+                          )}
                       </>
                     ) : (
                       <Skeleton className="h-4 w-14" />
@@ -139,7 +141,7 @@ export function CartPanel(p: Props) {
                         t("cart.expiredLotsWarn", { qty: formatQty(warn.expiredMilli) })}
                     </span>
                   )}
-                  {priced?.discountKind && (
+                  {priced?.discountKind && priced.discountKind !== "AMOUNT" && (
                     <span className="text-2xs font-medium text-brand-soft-foreground">
                       −{formatPeso(priced.discount + priced.vatExemption)}
                     </span>

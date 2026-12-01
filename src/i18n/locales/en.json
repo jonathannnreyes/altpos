@@ -432,7 +432,7 @@
     "percent": "Percent off",
     "percentHint": "Applied to every line, e.g. 10 or 12.5.",
     "amount": "Amount off (₱)",
-    "amountHint": "Spread across the lines in proportion to price.",
+    "amountHint": "Taken off the whole sale. Items keep their prices.",
     "apply": "Apply discount",
     "remove": "Remove discount",
     "approvalNote": "Cashiers need a manager’s approval to apply any discount.",
