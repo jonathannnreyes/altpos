@@ -1,0 +1,725 @@
+{
+  "nav": {
+    "checkout": "Kahera",
+    "products": "Mga Produkto",
+    "inventory": "Imbentaryo",
+    "shifts": "Mga Shift",
+    "reports": "Mga Ulat",
+    "settings": "Mga Setting",
+    "users": "Mga Tauhan",
+    "help": "Tulong",
+    "purchases": "Pagbili"
+  },
+  "help": {
+    "printSubtitle": "Bersyon {{version}} · inilimbag {{date}}",
+    "chapters": "Mga kabanata ng gabay",
+    "search": "Hanapin sa gabay",
+    "noMatches": "Walang kabanatang bumabanggit niyan.",
+    "contents": "Nilalaman",
+    "printChapter": "I-print ang kabanatang ito",
+    "printGuide": "I-print ang buong gabay",
+    "pager": "Nakaraan at susunod na kabanata",
+    "notFound": "Walang ganyang pahina sa gabay."
+  },
+  "roles": {
+    "cashier": "Kahera",
+    "manager": "Manager",
+    "owner": "May-ari"
+  },
+  "settings": {
+    "inventoryLedger": "Talaan ng imbentaryo",
+    "balancesMatch": "Tugma ang mga balanse",
+    "inventoryMismatches": "{{products}} produkto at {{batches}} lot ang hindi tugma"
+  },
+  "reports": {
+    "title": "Mga Ulat",
+    "description": "Mga operasyon at CSV export. Ipasuri sa accountant ang mga depinisyong pinansyal.",
+    "today": "Ngayong araw",
+    "netSales": "Netong benta",
+    "sales": "Mga benta",
+    "averageSale": "Karaniwang benta",
+    "lowStock": "Kaunti ang stock",
+    "expiringLots": "Mga lot na malapit o lampas na sa expiry",
+    "businessReports": "Mga ulat sa negosyo",
+    "journalExport": "Export ng journal",
+    "journalExported": "Na-export ang journal",
+    "from": "Mula",
+    "to": "Hanggang",
+    "exportJournal": "I-export ang journal CSV",
+    "auditTrail": "Audit trail",
+    "auditRangeHint": "Kasama sa export ang audit entries mula {{from}} hanggang {{to}} ayon sa oras sa Manila.",
+    "verifyAudit": "Beripikahin ang audit chain",
+    "auditValid": "Wasto ang audit chain ({{count}} row)",
+    "auditFailed": "May sira ang audit chain sa row {{id}}",
+    "auditExported": "Na-export ang audit CSV",
+    "exportAudit": "I-export ang audit CSV (may-ari)"
+  },
+  "backups": {
+    "title": "Mga backup ng database",
+    "description": "Nasa AltPOS application data folder ang mga pare-parehong SQLite snapshot. Papalitan ng restore ang kasalukuyang data.",
+    "create": "Gumawa ng backup",
+    "created": "Nagawa ang backup: {{name}}",
+    "restore": "I-restore",
+    "restoreConfirm": "I-restore ang {{name}}? Papalitan nito ang kasalukuyang database.",
+    "restored": "Na-restore ang backup; mag-sign in muli kung kailangan",
+    "empty": "Wala pang backup."
+  },
+  "businessSettings": {
+    "title": "Negosyo, BIR at buwis",
+    "hint": "Mga setting para sa may-ari; ginagamit sa resibo at pagkukuwenta sa checkout.",
+    "unconfirmed": "Hindi pa nakukumpirma para sa tindahang ito ang mga rate ng buwis, limitasyon ng diskwento, kwalipikadong produkto, at detalye ng invoice. Kada bentahan lang inilalapat ang limitasyon sa pangunahing bilihin; hindi pa naiipon linggu-linggo ayon sa customer ID. Ipa-verify sa accountant at BIR bago gamitin ang mga printout o kabuuan.",
+    "identity": "Pagkakakilanlan ng negosyo",
+    "businessName": "Rehistradong pangalan ng negosyo",
+    "ownerName": "Pangalan ng may-ari",
+    "businessAddress": "Address ng negosyo",
+    "businessTin": "TIN ng negosyo",
+    "vatRegistered": "Rehistrado sa VAT",
+    "bir": "Mga detalye ng BIR at software",
+    "birMin": "Machine identification number (MIN)",
+    "birSerial": "Serial number ng makina",
+    "birPtu": "Numero ng PTU / acknowledgment",
+    "birPtuDate": "Petsa ng pag-isyu ng PTU",
+    "birAccreditation": "Numero ng accreditation",
+    "birAccreditationDate": "Petsa ng accreditation",
+    "birSupplier": "Pangalan ng software supplier",
+    "birSupplierAddress": "Address ng software supplier",
+    "birSupplierTin": "TIN ng software supplier",
+    "tax": "Mga setting ng pagkukuwenta ng buwis",
+    "vatRateBp": "Rate ng VAT (basis points)",
+    "vatRateBpHint": "Ang 1200 ay 12%.",
+    "scPwdRateBp": "Diskwento ng SC/PWD (basis points)",
+    "scPwdRateBpHint": "Ang 2000 ay 20%.",
+    "basicRateBp": "Diskwento sa pangunahing bilihin (basis points)",
+    "basicRateBpHint": "Ang 500 ay 5%.",
+    "basicCapCentavos": "Limitasyon kada bentahan (sentimo)",
+    "basicCapCentavosHint": "Kada bentahan inilalapat ito; hindi pa ipinapatupad ang lingguhang customer-ID tracking. Ang 250000 ay ₱2,500.00.",
+    "basicVatExempt": "Exempt sa VAT ang pangunahing bilihin"
+  },
+  "shifts": {
+    "title": "Mga Shift",
+    "description": "Pagtutugma ng pera at operational na X snapshot. Kumpirmahin muna sa accountant/BIR ang format ng mga reading.",
+    "openTitle": "Magbukas ng shift",
+    "openingCash": "Panimulang pera (₱)",
+    "open": "Buksan ang shift",
+    "shiftNumber": "Shift #{{id}}",
+    "opened": "Nabuksan ang shift",
+    "openedBy": "Binuksan noong {{date}} ni {{name}}",
+    "openingCashTotal": "Panimulang puhunan",
+    "expectedDrawer": "Inaasahang laman ng kaha",
+    "grossSales": "Gross na benta (bawas ang reversal)",
+    "discountsTotal": "Diskuwento (bawas ang reversal)",
+    "seniorDiscount": "Diskuwento sa senior (neto)",
+    "pwdDiscount": "Diskuwento sa PWD (neto)",
+    "otherDiscount": "Iba pang diskuwento (neto)",
+    "netSales": "Netong benta",
+    "vatable": "Bentang may VAT",
+    "vat": "VAT",
+    "vatExempt": "Bentang VAT-exempt",
+    "zeroRated": "Bentang zero-rated",
+    "cashSales": "Benta sa cash",
+    "cashReversals": "Mga void/refund na cash",
+    "nonCashSales": "Netong bayad na hindi cash",
+    "cashIn": "Pumasok na cash",
+    "cashOut": "Lumabas na cash",
+    "sales": "Mga benta",
+    "voids": "Mga void",
+    "refunds": "Mga refund",
+    "documentRange": "Unang–huling dokumento",
+    "method": {
+      "CASH": "Bayad na cash",
+      "GCASH": "Bayad sa GCash",
+      "MAYA": "Bayad sa Maya",
+      "CARD": "Bayad sa card",
+      "OTHER": "Iba pang bayad"
+    },
+    "cashMovement": "Galaw ng cash",
+    "amount": "Halaga (₱)",
+    "reason": "Dahilan",
+    "cashInRecorded": "Naitala ang cash in",
+    "recordCashIn": "Itala ang cash in",
+    "cashOutRecorded": "Naitala ang cash out",
+    "cashOutManager": "Cash out (manager)",
+    "closeShift": "Isara ang shift",
+    "expectedCash": "Inaasahang cash:",
+    "countedCash": "Binilang na cash (₱)",
+    "closed": "Isinara ang shift",
+    "saveX": "I-save ang X reading",
+    "xSaved": "Na-save ang X reading"
+  },
+  "login": {
+    "title": "Sino ang nasa counter?",
+    "signIn": "Mag-sign in"
+  },
+  "cart": {
+    "onlyInStock": "{{qty}} lamang ang stock",
+    "expiredLotsWarn": "May {{qty}} expired na stock; suriin ang lot bago ibenta"
+  },
+  "discount": {
+    "approveDesc": "Aprubahan ang {{kind}} na diskuwento ({{details}}) para sa bentahang ito: {{scope}}",
+    "approveScope": "{{count}} linya sa cart; gross {{gross}}, diskuwento {{discount}}, babayaran {{total}}"
+  },
+  "receiptPreview": {
+    "title": "Preview ng resibo",
+    "description": "{{doc}} · {{mm}} mm na papel · {{chars}} character bawat linya",
+    "reprintNote": "Ipi-print ito na may markang REPRINT dahil na-print na ito dati.",
+    "open": "I-preview ang resibo",
+    "openFor": "I-preview at i-print ang {{doc}}",
+    "print": "I-print",
+    "printing": "Ipinapadala sa printer…",
+    "close": "Isara",
+    "loading": "Nilo-load ang preview…",
+    "paperLabel": "Teksto ng resibo kung paano ito ipi-print"
+  },
+  "saleDetail": {
+    "view": "Tingnan",
+    "viewFor": "Tingnan ang detalye ng {{doc}}",
+    "back": "Bumalik sa mga bentahan",
+    "moreItems": "+{{count}} pa",
+    "kind": {
+      "SALE": "Benta",
+      "VOID": "Void",
+      "REFUND": "Refund"
+    },
+    "cashier": "Cashier",
+    "approvedBy": "Inaprubahan ni",
+    "shift": "Shift #{{id}}",
+    "currentShift": "Kasalukuyang shift",
+    "reason": "Dahilan",
+    "customer": "Customer",
+    "customerTin": "TIN ng customer",
+    "open": "Buksan ang {{doc}}",
+    "items": "Mga item",
+    "lineDiscount": "Diskuwento {{amount}}",
+    "totals": "Kabuuan",
+    "gross": "Gross",
+    "discount": "Diskuwento",
+    "vatExemption": "VAT exemption (SC/PWD)",
+    "vatable": "VATable na benta",
+    "vat": "VAT",
+    "vatExempt": "VAT-exempt na benta",
+    "zeroRated": "Zero-rated na benta",
+    "totalDue": "Kabuuang babayaran",
+    "payment": "Bayad",
+    "reference": "Ref. {{ref}}",
+    "amountPaid": "Halagang binayaran",
+    "tendered": "Halagang iniabot",
+    "change": "Sukli",
+    "noPayments": "Walang naitalang bayad",
+    "discountTitle": "Diskuwento",
+    "discountKind": "Uri",
+    "rate": "Rate",
+    "discountAmount": "Halaga",
+    "idNo": "ID no.",
+    "history": "Kasaysayan",
+    "noHistory": "Walang naitalang kasaysayan para sa bentahang ito.",
+    "by": "ni {{name}}",
+    "approvedByName": "inaprubahan ni {{name}}",
+    "action": {
+      "sale_post": "Naitala ang benta",
+      "discount_apply": "Inilapat ang diskuwento",
+      "receipt_print_requested": "Hiniling na i-print",
+      "receipt_printed": "Na-print ang resibo",
+      "receipt_print_failed": "Hindi na-print",
+      "drawer_kick_requested": "Hiniling buksan ang drawer",
+      "drawer_kick": "Nabuksan ang cash drawer",
+      "drawer_kick_failed": "Hindi nabuksan ang cash drawer",
+      "sale_void": "Na-void ang benta",
+      "sale_refund": "Na-refund ang benta"
+    }
+  },
+  "reportCatalog": {
+    "pageDescription": "Mga ulat para sa pamamahala na maaaring tingnan, i-download bilang CSV (bubukas sa Excel), o i-print / i-save bilang PDF. Pang-operasyon ang mga numero; kumpirmahin sa accountant ang mga kahulugang pinansyal at pambuwis.",
+    "category": {
+      "sales": "Benta",
+      "profit": "Kita",
+      "tax": "Buwis",
+      "inventory": "Imbentaryo",
+      "cash": "Cash at shift",
+      "purchasing": "Pagbili"
+    },
+    "preset": {
+      "today": "Ngayon",
+      "yesterday": "Kahapon",
+      "last7": "Huling 7 araw",
+      "thisMonth": "Ngayong buwan",
+      "lastMonth": "Nakaraang buwan",
+      "thisYear": "Ngayong taon"
+    },
+    "run": "Tingnan ang ulat",
+    "downloadCsv": "I-download ang CSV",
+    "print": "I-print / I-save bilang PDF",
+    "downloaded": "Na-download ang ulat",
+    "runHint": "Piliin ang mga petsa at pindutin ang Tingnan ang ulat.",
+    "empty": "Walang maiuulat para sa panahong ito.",
+    "asOfNow": "Sa kasalukuyan (hindi ginagamit ang petsa)",
+    "asOf": "Hanggang {{date}}",
+    "periodRange": "{{from}} hanggang {{to}}",
+    "rowCount_one": "{{count}} hilera",
+    "rowCount_other": "{{count}} hilera",
+    "total": "KABUUAN",
+    "journalHint": "Bawat benta, void at refund mula {{from}} hanggang {{to}}, isang hilera bawat dokumento (ginagamit ang mga petsang pinili sa itaas).",
+    "reports": {
+      "sales_daily": {
+        "title": "Buod ng benta bawat araw",
+        "description": "Bawat araw: bilang ng benta, gross, diskuwento, void, refund, net na benta, VAT at karaniwang halaga ng benta."
+      },
+      "sales_hourly": {
+        "title": "Benta bawat oras",
+        "description": "Pinakaabalang oras ng araw (oras sa Maynila): bilang ng benta, net na benta, bahagi at karaniwang benta."
+      },
+      "sales_by_product": {
+        "title": "Benta bawat produkto",
+        "description": "Bawat produktong naibenta: dami, gross, diskuwento, net na benta at bahagi sa kabuuan, pinakamabenta muna."
+      },
+      "sales_by_category": {
+        "title": "Benta bawat kategorya",
+        "description": "Net na benta, tinatayang gastos at kita, at bahagi ng benta ng bawat kategorya."
+      },
+      "sales_by_cashier": {
+        "title": "Benta bawat cashier",
+        "description": "Bilang ng benta, net na benta, karaniwang benta, diskuwento, void at refund ng bawat user."
+      },
+      "payment_methods": {
+        "title": "Paraan ng pagbabayad",
+        "description": "Cash, GCash at Maya na nakolekta bawat araw, matapos ang void at refund."
+      },
+      "discounts": {
+        "title": "Mga diskuwentong ibinigay (SC/PWD at promo)",
+        "description": "Bawat bentang may diskuwento: uri, customer, ID no., diskuwento, VAT exemption at nag-apruba."
+      },
+      "voids_refunds": {
+        "title": "Mga void at refund",
+        "description": "Bawat void at refund kasama ang orihinal na dokumento, halaga, dahilan, cashier at nag-apruba."
+      },
+      "slow_movers": {
+        "title": "Mabagal at hindi gumagalaw na item",
+        "description": "Mga produktong may stock na hindi nabenta sa panahong ito, at ang halaga nito sa puhunan."
+      },
+      "margin_by_product": {
+        "title": "Tinatayang kita bawat produkto",
+        "description": "Net na benta, tinatayang gastos, kita at kita % bawat produkto, pinakamataas muna."
+      },
+      "vat_summary": {
+        "title": "Buod ng VAT",
+        "description": "Bawat araw: VATable na benta, VAT, VAT-exempt at zero-rated na benta, at SC/PWD VAT exemption."
+      },
+      "inventory_valuation": {
+        "title": "Halaga ng imbentaryo",
+        "description": "Kasalukuyang stock, kinuwenta sa puhunan at sa presyo sa istante, bawat kategorya."
+      },
+      "reorder": {
+        "title": "Listahan ng ire-reorder",
+        "description": "Mga produktong nasa o mas mababa sa reorder level, kasama ang dami ng nabenta sa panahong ito."
+      },
+      "expiring_lots": {
+        "title": "Expired at malapit nang ma-expire",
+        "description": "Mga lot na may stock na expired na o mag-e-expire sa loob ng 60 araw, pinakamalapit muna."
+      },
+      "stock_movement": {
+        "title": "Buod ng galaw ng stock",
+        "description": "Bawat produkto: simula, natanggap, nabenta, ibinalik, inayos at pangwakas na stock sa panahong ito."
+      },
+      "stock_adjustments": {
+        "title": "Mga pagwawasto ng stock (nawala/nakita)",
+        "description": "Mga pagwawasto mula sa pagbilang: dami, halaga sa puhunan, dahilan at kung sino ang gumawa."
+      },
+      "receiving": {
+        "title": "Mga natanggap na stock",
+        "description": "Mga natanggap na delivery: dami, puhunan bawat isa, kabuuang puhunan, lot at expiry, kasama ang purchase order at supplier."
+      },
+      "shifts": {
+        "title": "Buod ng shift at bilang ng cash",
+        "description": "Bawat shift: nagbukas at nagsara, panimulang cash, benta, inaasahan at binilang na cash, at kulang/sobra."
+      },
+      "cash_movements": {
+        "title": "Cash in at cash out",
+        "description": "Bawat cash-in at cash-out kasama ang halaga, dahilan, user at nag-apruba."
+      },
+      "purchases_by_supplier": {
+        "title": "Pagbili ayon sa supplier",
+        "description": "Bawat supplier: mga delivery, halaga ng natanggap, halaga ng ibinalik, netong pagbili at bukas na order."
+      },
+      "open_purchase_orders": {
+        "title": "Bukas na purchase order",
+        "description": "Mga order na hinihintay pa: ang darating pa, halaga nito, at ilang araw nang huli."
+      },
+      "supplier_returns": {
+        "title": "Ibinalik sa supplier",
+        "description": "Stock na ibinalik sa supplier: return no., order, produkto, dami, halaga, dahilan at kung sino."
+      }
+    },
+    "columns": {
+      "adjusted": "Inayos",
+      "amount": "Halaga",
+      "approvedBy": "Inaprubahan ni",
+      "at": "Petsa at oras",
+      "average": "Karaniwang benta",
+      "cash": "Cash",
+      "cashIn": "Cash in",
+      "cashOut": "Cash out",
+      "cashier": "Cashier",
+      "category": "Kategorya",
+      "closedAt": "Isinara",
+      "closedBy": "Isinara ni",
+      "closing": "Pangwakas",
+      "cost": "Tinatayang gastos",
+      "costValue": "Halaga sa puhunan",
+      "counted": "Binilang na cash",
+      "customer": "Customer",
+      "date": "Petsa",
+      "daysLeft": "Natitirang araw",
+      "discount": "Diskuwento",
+      "discounts": "Diskuwento",
+      "doc": "Dokumento",
+      "exempt": "VAT-exempt na benta",
+      "expected": "Inaasahang cash",
+      "expiry": "Expiry",
+      "gcash": "GCash",
+      "gross": "Gross",
+      "hour": "Oras",
+      "idNo": "ID no.",
+      "kind": "Uri",
+      "lastSold": "Huling nabenta",
+      "lot": "Lot",
+      "margin": "Tinatayang kita",
+      "marginPct": "Kita %",
+      "maya": "Maya",
+      "net": "Net na benta",
+      "onHand": "Nasa stock",
+      "openedAt": "Binuksan",
+      "openedBy": "Binuksan ni",
+      "opening": "Simula",
+      "openingCash": "Panimulang cash",
+      "original": "Orihinal na dokumento",
+      "originalDate": "Orihinal na petsa",
+      "other": "Iba pa",
+      "postedAt": "Petsa at oras",
+      "potentialMargin": "Posibleng kita",
+      "price": "Presyo sa istante",
+      "product": "Produkto",
+      "products": "Produktong nabenta",
+      "qty": "Dami",
+      "reason": "Dahilan",
+      "received": "Natanggap",
+      "refundAmount": "Halagang na-refund",
+      "refunds": "Refund",
+      "remaining": "Natitira",
+      "reorderLevel": "Reorder level",
+      "retailValue": "Halaga sa presyo sa istante",
+      "returned": "Ibinalik (void/refund)",
+      "reversedBy": "Na-void / na-refund ng",
+      "sales": "Benta",
+      "salesAmount": "Halaga ng benta",
+      "share": "Bahagi sa net na benta",
+      "shift": "Shift",
+      "short": "Kulang sa level ng",
+      "sku": "SKU",
+      "sold": "Nabenta",
+      "status": "Katayuan",
+      "tin": "TIN",
+      "total": "Kabuuan",
+      "unit": "Unit",
+      "unitCost": "Puhunan bawat isa",
+      "user": "User",
+      "value": "Halaga",
+      "variance": "Kulang / sobra",
+      "vat": "VAT",
+      "vatExemption": "SC/PWD VAT exemption",
+      "vatable": "VATable na benta",
+      "voidAmount": "Halagang na-void",
+      "voids": "Void",
+      "zeroRated": "Zero-rated na benta"
+    },
+    "columnsByReport": {
+      "sales_daily": {
+        "gross": "Gross na benta"
+      },
+      "sales_by_cashier": {
+        "discounts": "Diskuwentong ibinigay"
+      },
+      "sales_by_product": {
+        "qty": "Dami ng nabenta"
+      },
+      "margin_by_product": {
+        "qty": "Dami ng nabenta"
+      },
+      "stock_adjustments": {
+        "qty": "Pagbabago sa dami",
+        "value": "Pagbabago sa halaga",
+        "user": "Ni"
+      },
+      "receiving": {
+        "value": "Kabuuang puhunan",
+        "user": "Tinanggap ni"
+      },
+      "cash_movements": {
+        "user": "Ni"
+      },
+      "voids_refunds": {
+        "user": "Pinroseso ni"
+      },
+      "discounts": {
+        "total": "Halagang binayaran",
+        "vatExemption": "VAT exemption"
+      },
+      "payment_methods": {
+        "total": "Kabuuang nakolekta"
+      },
+      "vat_summary": {
+        "total": "Net na benta"
+      },
+      "reorder": {
+        "sold": "Nabenta sa panahong ito"
+      },
+      "slow_movers": {
+        "value": "Halaga sa puhunan"
+      },
+      "expiring_lots": {
+        "expiry": "Petsa ng expiry",
+        "value": "Halaga sa puhunan"
+      }
+    }
+  },
+  "license": {
+    "title": "Lisensya",
+    "description": "Kailangan ng bawat kopya ng AltPOS ng license key para sa PC na ito, mula sa inyong AltPOS supplier.",
+    "status": "Katayuan",
+    "state": {
+      "licensed": "May lisensya",
+      "trial": "Libreng trial",
+      "expired": "Expired na",
+      "trialOver": "Tapos na ang trial",
+      "wrongMachine": "Para sa ibang PC ang key",
+      "invalid": "Hindi valid ang key"
+    },
+    "licensedTo": "Lisensyado kay",
+    "number": "Lisensya #{{no}}",
+    "expires": "Mag-e-expire",
+    "never": "Hindi (habambuhay)",
+    "trialEnds": "Matatapos ang trial",
+    "daysLeft_one": "{{count}} araw na lang",
+    "daysLeft_other": "{{count}} araw na lang",
+    "machineId": "Machine ID",
+    "copy": "Kopyahin",
+    "copied": "Nakopya ang Machine ID",
+    "copyFailed": "Hindi makopya. Piliin ang Machine ID at kopyahin nang mano-mano.",
+    "readOnlyExplain": "Read-only ang AltPOS: hindi puwede ang pagbebenta, shift, at pagbabago sa stock o produkto. Gumagana pa rin ang mga ulat, backup at pagsasara ng bukas na shift. Ipadala ang Machine ID sa itaas sa inyong AltPOS supplier para makakuha ng key.",
+    "keyLabel": "License key",
+    "keyHint": "I-paste ang buong key mula sa inyong AltPOS supplier. Nagsisimula ito sa ALTPOS1-.",
+    "activate": "I-activate ang lisensya",
+    "activated": "Na-activate ang lisensya para kay {{customer}}",
+    "ownerOnly": "Ang may-ari lang ang puwedeng maglagay ng license key.",
+    "reason": {
+      "expired": "Nag-expire ang lisensya noong {{date}}.",
+      "trialOver": "Tapos na ang libreng trial.",
+      "wrongMachine": "Para sa ibang PC ang license key.",
+      "invalid": "Hindi valid ang naka-save na license key.",
+      "licensed": "",
+      "trial": ""
+    },
+    "banner": {
+      "readOnly": "Read-only ang AltPOS hanggang may maipasok na license key.",
+      "trial_one": "Libreng trial: huling araw ({{date}}).",
+      "trial_other": "Libreng trial: {{count}} araw na lang (hanggang {{date}}).",
+      "expiring_one": "Matatapos ngayon ang lisensya ({{date}}). Humingi ng renewal sa inyong AltPOS supplier.",
+      "expiring_other": "Matatapos ang lisensya sa loob ng {{count}} araw ({{date}}). Humingi ng renewal sa inyong AltPOS supplier.",
+      "enterKey": "Ilagay ang license key",
+      "askOwner": "Sabihan ang may-ari"
+    },
+    "checkoutBlockedTitle": "Naka-pause ang pagbebenta",
+    "checkoutBlockedBody": "Gumagana pa rin ang mga ulat, backup at Shifts → Isara ang shift."
+  },
+  "purchasing": {
+    "title": "Pagbili",
+    "intro": "Mag-order sa supplier, tanggapin ang deliveries sa stock, at ibalik o kanselahin ang mali.",
+    "ordersTab": "Mga purchase order",
+    "suppliersTab": "Mga supplier",
+    "poNo": "PO no.",
+    "supplier": "Supplier",
+    "orderDate": "Petsa ng order",
+    "orderDateHint": "Blangko = ngayon",
+    "expected": "Inaasahan",
+    "items": "Mga item",
+    "orderedValue": "Inorder",
+    "receivedValue": "Natanggap",
+    "returnedValue": "Ibinalik sa supplier",
+    "status": "Katayuan",
+    "statusName": {
+      "draft": "Draft",
+      "ordered": "Inorder na",
+      "partial": "Bahagyang natanggap",
+      "received": "Natanggap",
+      "cancelled": "Kinansela"
+    },
+    "allStatuses": "Lahat ng katayuan",
+    "edit": "I-edit",
+    "open": "Buksan",
+    "searchOrders": "Hanapin ang PO no. o supplier",
+    "emptyTitle": "Wala pang purchase order",
+    "emptyBody": "Gumawa ng purchase order, o tanggapin ang delivery na dumating nang walang order.",
+    "emptyNoSuppliers": "Magdagdag muna ng supplier sa tab na Mga supplier.",
+    "newPo": "Bagong purchase order",
+    "receiveDelivery": "Tumanggap ng delivery",
+    "backToList": "Bumalik",
+    "newPoTitle": "Bagong purchase order",
+    "editDraft": "I-edit ang draft {{no}}",
+    "receiveDeliveryTitle": "Tumanggap ng delivery",
+    "receiveDeliveryHint": "Para sa paninda na dumating nang walang purchase order. Papasok agad sa stock ang lahat ng nakalista, at itatago ang natanggap na purchase order bilang tala.",
+    "supplierDocNo": "DR / invoice no. ng supplier",
+    "supplierDocNoHint": "Mula sa delivery receipt o invoice ng supplier",
+    "notes": "Tala",
+    "chooseSupplier": "Pumili ng supplier",
+    "scanOrSearch": "I-scan ang barcode, o i-type ang pangalan o SKU, saka Enter",
+    "addLowStock": "Idagdag ang mga paubos",
+    "noLowStock": "Walang produktong nasa o mas mababa sa reorder level.",
+    "lowStockAdded_one": "Naidagdag ang {{count}} paubos na item",
+    "lowStockAdded_other": "Naidagdag ang {{count}} paubos na item",
+    "noLines": "Wala pang item",
+    "noLinesHint": "Mag-scan o maghanap sa itaas. Ang muling pag-scan ay nagdadagdag ng isa pa.",
+    "product": "Produkto",
+    "onHand": "Nasa stock",
+    "qty": "Dami",
+    "unitCost": "Puhunan bawat isa",
+    "lotNo": "Lot no.",
+    "expiry": "Expiry",
+    "qtyFor": "Dami ng {{name}}",
+    "costFor": "Puhunan ng {{name}}",
+    "lotFor": "Lot number ng {{name}}",
+    "expiryFor": "Expiry ng {{name}}",
+    "removeLine": "Alisin ang {{name}}",
+    "lineCount_one": "{{count}} item",
+    "lineCount_other": "{{count}} item",
+    "deleteDraft": "Burahin ang draft",
+    "deleteDraftTitle": "Burahin ang draft {{no}}?",
+    "deleteDraftBody": "Hindi pa ito na-order, kaya walang ibang maaapektuhan.",
+    "draftDeleted": "Nabura ang draft",
+    "saveDraft": "I-save ang draft",
+    "markOrdered": "Markahang inorder",
+    "receiveNow": "Ipasok sa stock",
+    "draftSaved": "Na-save ang draft {{no}}",
+    "orderedToast": "Minarkahang inorder ang {{no}}",
+    "receivedToast": "Natanggap sa stock ang delivery ({{no}})",
+    "print": "I-print / PDF",
+    "returnToSupplier": "Ibalik sa supplier",
+    "cancelPo": "Kanselahin ang order",
+    "cancelRest": "Kanselahin ang natitira",
+    "receive": "Tanggapin ang delivery",
+    "orderedBy": "Inorder ni",
+    "cancelled": "Kinansela",
+    "ordered": "Inorder",
+    "received": "Natanggap",
+    "outstanding": "Darating pa",
+    "cancelledQty": "Kinansela",
+    "returned": "Ibinalik",
+    "lineTotal": "Kabuuan",
+    "history": "Mga delivery at pagbalik",
+    "noHistory": "Wala pang natatanggap.",
+    "receiptLine": "Natanggap {{no}}",
+    "returnLine": "Ibinalik {{no}}",
+    "docNo": "DR/invoice {{no}}",
+    "lotShort": "lot {{lot}}",
+    "expShort": "exp. {{date}}",
+    "receiveTitle": "Tanggapin ang delivery para sa {{no}}",
+    "receiveHint": "Nakalagay na ang darating pa. Palitan ito ng talagang dumating; iwanang blangko kung hindi dumating.",
+    "fillAll": "Punan ang lahat ng darating pa",
+    "clearAll": "Burahin lahat",
+    "receiveQty": "Tatanggapin",
+    "postReceipt": "Ipasok sa stock",
+    "nothingToReceive": "Maglagay ng kahit isang dami.",
+    "returnTitle": "Ibalik sa supplier: {{no}}",
+    "returnHint": "Ang stock lang na nasa tindahan pa mula sa mga delivery na ito ang maibabalik. Babawasin ito agad sa imbentaryo.",
+    "returnReason": "Dahilan",
+    "returnReasonHint": "hal. Sira, expired, maling item",
+    "delivery": "Delivery",
+    "returnable": "Maibabalik",
+    "returnQty": "Ibabalik",
+    "postReturn": "Ibalik ang mga item",
+    "nothingToReturn": "Maglagay ng kahit isang dami na ibabalik.",
+    "returnedToast": "Naibalik sa supplier ({{no}})",
+    "cancelTitle": "Kanselahin ang {{no}}?",
+    "cancelBody": "Wala pang natatanggap, kaya kakanselahin ang buong order. Hindi na ito maibabalik.",
+    "cancelRestTitle": "Kanselahin ang natitira sa {{no}}?",
+    "cancelRestBody": "Mananatili sa stock ang dumating na. Kakanselahin ang lahat ng darating pa at isasara ang order.",
+    "cancelReason": "Dahilan",
+    "keepOrder": "Huwag kanselahin",
+    "cancelledToast": "Kinansela ang {{no}}",
+    "printTitle": "Purchase order",
+    "total": "Kabuuan",
+    "preparedBy": "Inihanda ni",
+    "approvedBy": "Inaprubahan ni",
+    "supplierName": "Pangalan ng supplier",
+    "contact": "Kontak",
+    "contactPerson": "Kontak na tao",
+    "phone": "Telepono",
+    "email": "Email",
+    "address": "Address",
+    "tin": "TIN",
+    "terms": "Termino ng bayad",
+    "openOrders": "Bukas na order",
+    "searchSuppliers": "Hanapin ang supplier",
+    "noSuppliersTitle": "Wala pang supplier",
+    "noSuppliersBody": "Idagdag ang mga kumpanyang pinagbibilhan mo ng stock.",
+    "addSupplier": "Magdagdag ng supplier",
+    "editSupplier": "I-edit ang supplier",
+    "supplierActive": "Aktibo (magagamit sa bagong order)",
+    "supplierSaved": "Na-save ang {{name}}"
+  },
+  "dataIo": {
+    "button": "Import / export",
+    "title": {
+      "products": "Mag-import o mag-export ng produkto",
+      "suppliers": "Mag-import o mag-export ng supplier"
+    },
+    "intro": {
+      "products": "Ipasok ang buong listahan ng produkto at panimulang stock mula sa Excel, o baguhin ang presyo nang maramihan.",
+      "suppliers": "Ipasok ang listahan ng supplier mula sa Excel, o baguhin ito nang maramihan."
+    },
+    "templateTitle": "1. Kunin ang template",
+    "templateBody": {
+      "products": "Excel file na may tamang column, halimbawa, drop-down list at Instructions sheet.",
+      "suppliers": "Excel file na may tamang column, halimbawa at Instructions sheet."
+    },
+    "excelTemplate": "Excel template",
+    "csvTemplate": "CSV template",
+    "exportTitle": "O i-export ang mayroon ka",
+    "exportBody": {
+      "products": "Ang kasalukuyang produkto at stock, sa parehong column. I-edit sa Excel at i-import pabalik para sa maramihang pagbabago.",
+      "suppliers": "Ang kasalukuyang supplier sa parehong column, para i-edit at i-import pabalik."
+    },
+    "exportExcel": "I-export sa Excel",
+    "exportCsv": "I-export sa CSV",
+    "importTitle": "2. I-import ang file",
+    "importBody": {
+      "products": "Piliin ang napunang .xlsx o .csv. Makikita mo muna kung ano ang madadagdag o mababago bago may ma-save. Ina-update ang produktong may kaparehong SKU o barcode; hindi binabago ang blangkong cell.",
+      "suppliers": "Piliin ang napunang .xlsx o .csv. Makikita mo muna ang mababago bago may ma-save. Ina-update ang supplier na may kaparehong pangalan; hindi binabago ang blangkong cell."
+    },
+    "chooseFile": "Pumili ng file…",
+    "checking": "Sinusuri…",
+    "chooseAnother": "Pumili ng ibang file",
+    "import_one": "I-import ang {{count}} pagbabago",
+    "import_other": "I-import ang {{count}} pagbabago",
+    "countCreate": "{{count}} bago",
+    "countUpdate": "{{count}} ia-update",
+    "countUnchanged": "{{count}} walang pagbabago",
+    "countError_one": "{{count}} problema",
+    "countError_other": "{{count}} problema",
+    "hideUnchanged": "Itago ang walang pagbabago",
+    "fixErrors": "Walang maii-import hangga't hindi naaayos ang lahat ng problema. Itama ang mga row sa ibaba sa file, i-save, at piliin muli.",
+    "nothingToDo": "Tugma na sa AltPOS ang lahat sa file. Walang kailangang i-import.",
+    "readyToImport": "Suriin ang listahan, saka i-import. Wala pang na-save.",
+    "ignoredColumns": "Hindi nakilala ang mga column na ito at hindi papansinin: {{columns}}",
+    "row": "Row",
+    "item": "Item",
+    "result": "Resulta",
+    "details": "Detalye",
+    "noRowsShown": "Walang maipakitang row.",
+    "action": {
+      "create": "Bago",
+      "update": "Update",
+      "unchanged": "Walang pagbabago",
+      "error": "Problema"
+    },
+    "downloaded": "Na-save ang {{name}} sa Downloads",
+    "imported": "Na-import: {{created}} bago, {{updated}} na-update"
+  }
+}

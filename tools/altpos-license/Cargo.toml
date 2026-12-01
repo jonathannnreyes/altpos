@@ -1,0 +1,39 @@
+[package]
+name = "altpos-license"
+version = "0.1.0"
+edition = "2024"
+publish = false
+default-run = "altpos-license"
+description = "Issues AltPOS license keys. Keep the signing key private."
+
+[dependencies]
+altpos-license-core = { path = "../../src-tauri/license-core" }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+hex = "0.4"
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+rpassword = "7"
+# The window app (npm run license:app). Optional so the command-line tool
+# builds without the GUI libraries.
+eframe = { version = "0.37", optional = true, default-features = false, features = ["default_fonts", "wgpu", "clipboard", "accesskit"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+
+
+[features]
+gui = ["dep:eframe"]
+
+[[bin]]
+name = "altpos-license"
+path = "src/main.rs"
+
+[[bin]]
+name = "altpos-license-gui"
+path = "src/bin/altpos-license-gui.rs"
+required-features = ["gui"]

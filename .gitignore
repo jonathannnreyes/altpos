@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# AltPOS
+*.db
+*.db-wal
+*.db-shm
+
+*.tsbuildinfo
+
+# License signing key: never commit (it lives in %USERPROFILE%\.altpos-license)
+.altpos-license/
+*.key
+signing.key
+issued.csv
+
+# Rust build output of the extra crates
+src-tauri/license-core/target/
+tools/altpos-license/target/
+
+# Promo film project (built with the Lemo-Opuscar library; not part of the app)
+altpos-promo/

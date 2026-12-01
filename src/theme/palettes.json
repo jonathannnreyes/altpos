@@ -1,0 +1,372 @@
+{
+  "brands": {
+    "shop": {
+      "label": "Shop Green",
+      "scale": {
+        "50": "#f1f6f2",
+        "100": "#dce9e0",
+        "200": "#bbd3c4",
+        "300": "#93b8a3",
+        "400": "#6e9c84",
+        "500": "#578a72",
+        "600": "#467a62",
+        "700": "#3d6b59",
+        "800": "#325646",
+        "900": "#2a4639",
+        "950": "#16271f"
+      }
+    },
+    "emerald": {
+      "label": "Emerald",
+      "scale": {
+        "50": "#ecfdf5",
+        "100": "#d1fae5",
+        "200": "#a7f3d0",
+        "300": "#6ee7b7",
+        "400": "#34d399",
+        "500": "#10b981",
+        "600": "#059669",
+        "700": "#047857",
+        "800": "#065f46",
+        "900": "#064e3b",
+        "950": "#022c22"
+      }
+    },
+    "teal": {
+      "label": "Teal",
+      "scale": {
+        "50": "#f0fdfa",
+        "100": "#ccfbf1",
+        "200": "#99f6e4",
+        "300": "#5eead4",
+        "400": "#2dd4bf",
+        "500": "#14b8a6",
+        "600": "#0d9488",
+        "700": "#0f766e",
+        "800": "#115e59",
+        "900": "#134e4a",
+        "950": "#042f2e"
+      }
+    },
+    "blue": {
+      "label": "Blue",
+      "scale": {
+        "50": "#eff6ff",
+        "100": "#dbeafe",
+        "200": "#bfdbfe",
+        "300": "#93c5fd",
+        "400": "#60a5fa",
+        "500": "#3b82f6",
+        "600": "#2563eb",
+        "700": "#1d4ed8",
+        "800": "#1e40af",
+        "900": "#1e3a8a",
+        "950": "#172554"
+      }
+    },
+    "indigo": {
+      "label": "Indigo",
+      "scale": {
+        "50": "#eef2ff",
+        "100": "#e0e7ff",
+        "200": "#c7d2fe",
+        "300": "#a5b4fc",
+        "400": "#818cf8",
+        "500": "#6366f1",
+        "600": "#4f46e5",
+        "700": "#4338ca",
+        "800": "#3730a3",
+        "900": "#312e81",
+        "950": "#1e1b4b"
+      }
+    },
+    "violet": {
+      "label": "Violet",
+      "scale": {
+        "50": "#f5f3ff",
+        "100": "#ede9fe",
+        "200": "#ddd6fe",
+        "300": "#c4b5fd",
+        "400": "#a78bfa",
+        "500": "#8b5cf6",
+        "600": "#7c3aed",
+        "700": "#6d28d9",
+        "800": "#5b21b6",
+        "900": "#4c1d95",
+        "950": "#2e1065"
+      }
+    },
+    "rose": {
+      "label": "Rose",
+      "scale": {
+        "50": "#fff1f2",
+        "100": "#ffe4e6",
+        "200": "#fecdd3",
+        "300": "#fda4af",
+        "400": "#fb7185",
+        "500": "#f43f5e",
+        "600": "#e11d48",
+        "700": "#be123c",
+        "800": "#9f1239",
+        "900": "#881337",
+        "950": "#4c0519"
+      }
+    },
+    "orange": {
+      "label": "Orange",
+      "scale": {
+        "50": "#fff7ed",
+        "100": "#ffedd5",
+        "200": "#fed7aa",
+        "300": "#fdba74",
+        "400": "#fb923c",
+        "500": "#f97316",
+        "600": "#ea580c",
+        "700": "#c2410c",
+        "800": "#9a3412",
+        "900": "#7c2d12",
+        "950": "#431407"
+      }
+    },
+    "slate": {
+      "label": "Slate",
+      "scale": {
+        "50": "#f8fafc",
+        "100": "#f1f5f9",
+        "200": "#e2e8f0",
+        "300": "#cbd5e1",
+        "400": "#94a3b8",
+        "500": "#64748b",
+        "600": "#475569",
+        "700": "#334155",
+        "800": "#1e293b",
+        "900": "#0f172a",
+        "950": "#020617"
+      }
+    }
+  },
+  "contrastPairs": {
+    "light": [
+      {
+        "name": "primary text",
+        "fg": "#ffffff",
+        "bg": "brand.700",
+        "min": 4.5
+      },
+      {
+        "name": "primary hover text",
+        "fg": "#ffffff",
+        "bg": "brand.800",
+        "min": 4.5
+      },
+      {
+        "name": "brand soft text",
+        "fg": "brand.800",
+        "bg": "brand.50",
+        "min": 4.5
+      },
+      {
+        "name": "brand link on surface",
+        "fg": "brand.700",
+        "bg": "#fffcf6",
+        "min": 4.5
+      },
+      {
+        "name": "focus ring on surface",
+        "fg": "brand.600",
+        "bg": "#fffcf6",
+        "min": 3
+      },
+      {
+        "name": "focus ring on app bg",
+        "fg": "brand.600",
+        "bg": "#f6f0e4",
+        "min": 3
+      }
+    ],
+    "dark": [
+      {
+        "name": "primary text",
+        "fg": "brand.950",
+        "bg": "brand.400",
+        "min": 4.5
+      },
+      {
+        "name": "primary hover text",
+        "fg": "brand.950",
+        "bg": "brand.300",
+        "min": 4.5
+      },
+      {
+        "name": "brand soft text",
+        "fg": "brand.200",
+        "bg": "#201e1a",
+        "min": 4.5
+      },
+      {
+        "name": "brand link on surface",
+        "fg": "brand.300",
+        "bg": "#201e1a",
+        "min": 4.5
+      },
+      {
+        "name": "focus ring on surface",
+        "fg": "brand.400",
+        "bg": "#201e1a",
+        "min": 3
+      },
+      {
+        "name": "focus ring on app bg",
+        "fg": "brand.400",
+        "bg": "#161512",
+        "min": 3
+      }
+    ],
+    "fixed": [
+      {
+        "name": "light: body text",
+        "fg": "#2a2e29",
+        "bg": "#fffcf6",
+        "min": 4.5
+      },
+      {
+        "name": "light: muted text on surface",
+        "fg": "#5e574b",
+        "bg": "#fffcf6",
+        "min": 4.5
+      },
+      {
+        "name": "light: muted text on muted",
+        "fg": "#5e574b",
+        "bg": "#efe7d8",
+        "min": 4.5
+      },
+      {
+        "name": "light: success",
+        "fg": "#ffffff",
+        "bg": "#15803d",
+        "min": 4.5
+      },
+      {
+        "name": "light: success soft",
+        "fg": "#166534",
+        "bg": "#f0fdf4",
+        "min": 4.5
+      },
+      {
+        "name": "light: warning",
+        "fg": "#451a03",
+        "bg": "#f59e0b",
+        "min": 4.5
+      },
+      {
+        "name": "light: warning soft",
+        "fg": "#92400e",
+        "bg": "#fffbeb",
+        "min": 4.5
+      },
+      {
+        "name": "light: danger",
+        "fg": "#ffffff",
+        "bg": "#b4432a",
+        "min": 4.5
+      },
+      {
+        "name": "light: danger soft",
+        "fg": "#8a3018",
+        "bg": "#fbede7",
+        "min": 4.5
+      },
+      {
+        "name": "light: info",
+        "fg": "#ffffff",
+        "bg": "#0369a1",
+        "min": 4.5
+      },
+      {
+        "name": "light: info soft",
+        "fg": "#075985",
+        "bg": "#f0f9ff",
+        "min": 4.5
+      },
+      {
+        "name": "dark: body text",
+        "fg": "#f4ede0",
+        "bg": "#201e1a",
+        "min": 4.5
+      },
+      {
+        "name": "dark: muted text on surface",
+        "fg": "#b5aa97",
+        "bg": "#201e1a",
+        "min": 4.5
+      },
+      {
+        "name": "dark: muted text on muted",
+        "fg": "#b5aa97",
+        "bg": "#332f29",
+        "min": 4.5
+      },
+      {
+        "name": "dark: success",
+        "fg": "#052e16",
+        "bg": "#4ade80",
+        "min": 4.5
+      },
+      {
+        "name": "dark: success soft",
+        "fg": "#86efac",
+        "bg": "#201e1a",
+        "min": 4.5
+      },
+      {
+        "name": "dark: warning",
+        "fg": "#451a03",
+        "bg": "#fbbf24",
+        "min": 4.5
+      },
+      {
+        "name": "dark: warning soft",
+        "fg": "#fcd34d",
+        "bg": "#201e1a",
+        "min": 4.5
+      },
+      {
+        "name": "dark: danger",
+        "fg": "#450a0a",
+        "bg": "#f87171",
+        "min": 4.5
+      },
+      {
+        "name": "dark: danger soft",
+        "fg": "#fca5a5",
+        "bg": "#201e1a",
+        "min": 4.5
+      },
+      {
+        "name": "dark: info",
+        "fg": "#082f49",
+        "bg": "#38bdf8",
+        "min": 4.5
+      },
+      {
+        "name": "dark: info soft",
+        "fg": "#7dd3fc",
+        "bg": "#201e1a",
+        "min": 4.5
+      },
+      {
+        "name": "light: body text on app bg",
+        "fg": "#2a2e29",
+        "bg": "#f6f0e4",
+        "min": 4.5
+      },
+      {
+        "name": "dark: body text on app bg",
+        "fg": "#f4ede0",
+        "bg": "#161512",
+        "min": 4.5
+      }
+    ]
+  }
+}

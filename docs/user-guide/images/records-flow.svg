@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" width="820" height="470" role="img" aria-labelledby="t d">
+  <title id="t">How the records fit together</title>
+  <desc id="d">A sale adds to the shift totals and takes stock. A void or refund links to the original sale, subtracts from the shift totals and returns stock. Receiving adds stock and a stock count corrects it. Shift totals lead to the X reading and the closing cash variance. Reports read from all of these records, and every action is recorded in the audit log.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 14px; fill: #0f172a; }
+      .b { font-weight: 600; }
+      .s { font-size: 13px; fill: #334155; }
+      .lbl { font-size: 13px; fill: #475569; font-style: italic; stroke: #ffffff; stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }
+      .act { fill: #eef4ff; stroke: #5b7fc7; stroke-width: 1.5; }
+      .rec { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; }
+      .out { fill: #effaf3; stroke: #3f9a63; stroke-width: 1.5; }
+      .aud { fill: #fff7e0; stroke: #c9971c; stroke-width: 1.5; }
+      .ln { fill: none; stroke: #475569; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="820" height="470" fill="#ffffff"/>
+
+  <!-- Edges first, so the boxes and labels sit on top -->
+  <path class="ln" d="M220 55H318" marker-end="url(#ah)"/>
+  <path class="ln" d="M220 72L318 252" marker-end="url(#ah)"/>
+  <path class="ln" d="M220 140L318 76" marker-end="url(#ah)"/>
+  <path class="ln" d="M220 165L318 262" marker-end="url(#ah)"/>
+  <path class="ln" d="M120 130V84" marker-end="url(#ah)"/>
+  <path class="ln" d="M220 275H318" marker-end="url(#ah)"/>
+  <path class="ln" d="M220 355L318 292" marker-end="url(#ah)"/>
+  <path class="ln" d="M530 58H618" marker-end="url(#ah)"/>
+  <path class="ln" d="M530 80L618 252" marker-end="url(#ah)"/>
+  <path class="ln" d="M530 270H618" marker-end="url(#ah)"/>
+  <path class="ln" d="M710 86V238" marker-end="url(#ah)"/>
+
+  <text class="lbl" x="269" y="48" text-anchor="middle">adds to</text>
+  <text class="lbl" x="285" y="190" text-anchor="middle">takes</text>
+  <text class="lbl" x="278" y="104" text-anchor="middle">subtracts from</text>
+  <text class="lbl" x="262" y="226" text-anchor="middle">returns stock to</text>
+  <text class="lbl" x="130" y="112">links to</text>
+  <text class="lbl" x="269" y="268" text-anchor="middle">adds</text>
+  <text class="lbl" x="269" y="336" text-anchor="middle">corrects</text>
+  <text class="lbl" x="574" y="50" text-anchor="middle">at closing</text>
+
+  <!-- Actions -->
+  <rect class="act" x="20" y="30" width="200" height="52" rx="8"/>
+  <text class="b" x="120" y="61" text-anchor="middle">Sale SI-…</text>
+
+  <rect class="act" x="20" y="130" width="200" height="52" rx="8"/>
+  <text class="b" x="120" y="161" text-anchor="middle">Void VD- / Refund RF-</text>
+
+  <rect class="act" x="20" y="250" width="200" height="52" rx="8"/>
+  <text class="b" x="120" y="281" text-anchor="middle">Receive stock</text>
+
+  <rect class="act" x="20" y="330" width="200" height="52" rx="8"/>
+  <text class="b" x="120" y="361" text-anchor="middle">Stock count</text>
+
+  <!-- Records -->
+  <rect class="rec" x="320" y="30" width="210" height="56" rx="8"/>
+  <text class="b" x="425" y="53" text-anchor="middle">Shift totals</text>
+  <text class="s" x="425" y="73" text-anchor="middle">and expected cash</text>
+
+  <rect class="rec" x="320" y="240" width="210" height="60" rx="8"/>
+  <text class="b" x="425" y="265" text-anchor="middle">Stock</text>
+  <text class="s" x="425" y="285" text-anchor="middle">oldest expiry sold first</text>
+
+  <!-- Results -->
+  <rect class="out" x="620" y="30" width="180" height="56" rx="8"/>
+  <text class="b" x="710" y="53" text-anchor="middle">X reading and close</text>
+  <text class="s" x="710" y="73" text-anchor="middle">with cash variance</text>
+
+  <rect class="out" x="620" y="240" width="180" height="60" rx="8"/>
+  <text class="b" x="710" y="265" text-anchor="middle">Reports</text>
+  <text class="s" x="710" y="285" text-anchor="middle">read from all records</text>
+
+  <!-- Audit -->
+  <rect class="aud" x="20" y="406" width="780" height="46" rx="8"/>
+  <text x="410" y="434" text-anchor="middle"><tspan class="b">Audit log:</tspan> every action above is also recorded, with who did it, when, and who approved.</text>
+</svg>

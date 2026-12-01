@@ -1,0 +1,219 @@
+/* User guide typography. Shared by the Help screen and the printed / PDF guide.
+   Colours use the app's theme variables, with fallbacks for print and the PDF. */
+
+.guide-prose {
+  color: var(--foreground, #111827);
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 78ch;
+}
+
+.guide-prose > :first-child {
+  margin-top: 0;
+}
+
+.guide-prose h1 {
+  font-size: 1.75em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0 0 0.8em;
+}
+
+.guide-prose h2 {
+  font-size: 1.3em;
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 1.8em 0 0.6em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.guide-prose h3 {
+  font-size: 1.08em;
+  font-weight: 650;
+  margin: 1.5em 0 0.5em;
+}
+
+.guide-prose h2,
+.guide-prose h3 {
+  scroll-margin-top: 16px;
+}
+
+.guide-prose p,
+.guide-prose ul,
+.guide-prose ol,
+.guide-prose blockquote,
+.guide-prose .guide-table,
+.guide-prose pre {
+  margin: 0 0 1em;
+}
+
+.guide-prose ul,
+.guide-prose ol {
+  padding-left: 1.5em;
+}
+
+.guide-prose ul {
+  list-style: disc;
+}
+
+.guide-prose ol {
+  list-style: decimal;
+}
+
+.guide-prose li {
+  margin: 0.25em 0;
+}
+
+.guide-prose li > ul,
+.guide-prose li > ol {
+  margin: 0.25em 0 0;
+}
+
+.guide-prose ul ul {
+  list-style: circle;
+}
+
+.guide-prose strong {
+  font-weight: 650;
+}
+
+.guide-prose a {
+  color: var(--brand-text, #1d4ed8);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.guide-prose .guide-ref {
+  font-style: italic;
+}
+
+.guide-prose code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--muted, #f3f4f6);
+  overflow-wrap: anywhere;
+}
+
+.guide-prose pre {
+  padding: 0.8em 1em;
+  border-radius: 8px;
+  background: var(--muted, #f3f4f6);
+  overflow-x: auto;
+}
+
+.guide-prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.guide-prose blockquote {
+  padding: 0.7em 1em;
+  border-left: 4px solid var(--warning, #d97706);
+  border-radius: 0 8px 8px 0;
+  background: var(--warning-soft, #fffbeb);
+  color: var(--warning-soft-foreground, #78350f);
+}
+
+.guide-prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.guide-prose .guide-table {
+  overflow-x: auto;
+}
+
+.guide-prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+
+.guide-prose th,
+.guide-prose td {
+  padding: 0.45em 0.7em;
+  border: 1px solid var(--border, #e5e7eb);
+  vertical-align: top;
+  text-align: left;
+}
+
+.guide-prose th {
+  background: var(--muted, #f3f4f6);
+  font-weight: 650;
+}
+
+.guide-prose th[align="center"],
+.guide-prose td[align="center"] {
+  text-align: center;
+}
+
+/* Diagrams are drawn on white; keep them readable in dark mode too. */
+.guide-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.5em 0 1.2em;
+  padding: 8px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* ---- Printed guide (whole book) ---- */
+
+.guide-book .guide-chapter + .guide-chapter {
+  break-before: page;
+}
+
+.guide-book .guide-cover {
+  margin-bottom: 1.5em;
+  padding-bottom: 1em;
+  border-bottom: 3px solid #111827;
+}
+
+.guide-book .guide-cover h1 {
+  font-size: 2.4em;
+  margin-bottom: 0.3em;
+}
+
+.guide-book .guide-cover p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 1.1em;
+}
+
+@media print {
+  .guide-prose {
+    font-size: 10.5pt;
+    max-width: none;
+    color: #000;
+  }
+
+  .guide-prose h2,
+  .guide-prose h3 {
+    break-after: avoid;
+  }
+
+  .guide-prose tr,
+  .guide-prose img,
+  .guide-prose blockquote {
+    break-inside: avoid;
+  }
+
+  .guide-prose .guide-table {
+    overflow: visible;
+  }
+
+  .guide-prose a {
+    color: #000;
+  }
+
+  .guide-prose img {
+    border: 0;
+    padding: 0;
+  }
+}
